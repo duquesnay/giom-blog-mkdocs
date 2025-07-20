@@ -1,0 +1,136 @@
+site_name: Giom Blog - Agile Coaching & Consulting
+site_url: https://giom.blog
+site_description: Professional agile coaching, scrum mastery, and leadership transformation for teams and organizations
+site_author: Giom
+
+theme:
+  name: material
+  custom_dir: overrides
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to auto
+  features:
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.action.edit
+  font:
+    text: Roboto
+    code: Roboto Mono
+  language: en
+
+nav:
+  - Home: index.md
+  - About: about.md
+  - Services: services.md
+  - Blog:
+    - blog/index.md
+  - Contact: contact.md
+
+plugins:
+  - search
+  - blog:
+      blog_dir: blog
+      post_date_format: medium
+      post_url_format: "{slug}"
+      post_readtime: true
+      post_readtime_words_per_minute: 200
+      archive: true
+      archive_name: Archive
+      archive_date_format: MMMM yyyy
+      archive_url_format: "archive/{date}"
+      archive_url_date_format: yyyy/MM
+      categories: true
+      categories_name: Categories
+      categories_url_format: "category/{slug}"
+      categories_allowed:
+        - Agile
+        - Scrum
+        - Leadership
+        - Transformation
+        - Team Building
+      authors: true
+      authors_file: blog/.authors.yml
+      pagination: true
+      pagination_per_page: 10
+      pagination_url_format: "page/{page}"
+      pagination_format: "$link_first $link_previous ~2~ $link_next $link_last"
+  - tags:
+      tags_file: tags.md
+  - minify:
+      minify_html: true
+      minify_js: true
+      minify_css: true
+  - social
+  - meta
+
+extra:
+  social:
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/in/giom
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/giom
+  analytics:
+    provider: google
+    property: !ENV GOOGLE_ANALYTICS_ID
+  consent:
+    title: Cookie consent
+    description: >- 
+      We use cookies to recognize your repeated visits and preferences, as well
+      as to measure the effectiveness of our documentation and whether users
+      find what they're searching for. With your consent, you're helping us to
+      make our documentation better.
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/extra.js
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: true
+  - meta
+
+copyright: >
+  Copyright &copy; 2024 Giom Blog –
+  <a href="#__consent">Change cookie settings</a>
